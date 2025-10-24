@@ -1,0 +1,87 @@
+---
+title: "human_step1"
+output: html_document
+date: '2024-05-31'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+
+ggplot(ANOVA_patient1, aes(x = Clone, y = Celltype)) +
+  geom_point() + 
+  labs(title="CpG variance test-Patient 1",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Normalized Variance explained by Cell type only") 
+
+ggplot(ANOVA_patient1, aes(x = Clone, y = Mean_meth)) +
+  geom_point() + 
+  labs(title="CpG variance test-Patient 1",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Mean methylated ratio")
+
+```
+
+```{r}
+
+ggplot(df_threshold_patient1, aes(x = n_sites, y = value, fill = threshold)) +
+    geom_boxplot(alpha = 0.5) +
+ labs(title = "Comparison of threshold - Manhattan - Patient 1",
+       x = "Number of CpG sites",
+       y = "Jaccard index") +
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 0, vjust = 0.5))
+
+
+```
+
+
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+
+
+ggplot(ANOVA_patient2, aes(x = Clone, y = Celltype)) +
+  geom_point() + 
+  labs(title="CpG variance test-Patient 2",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Normalized Variance explained by Cell type only") 
+
+ggplot(ANOVA_patient2, aes(x = Clone, y = Mean_meth)) +
+  geom_point() + 
+  labs(title="CpG variance test-Patient 2",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Mean methylated ratio")
+
+
+```
+
+
+```{r}
+
+
+ggplot(df_threshold_patient2, aes(x = n_sites, y = value, fill = threshold)) +
+    geom_boxplot(alpha = 0.5) +
+ labs(title = "Comparison of threshold - Manhattan - Patient 2",
+       x = "Number of CpG sites",
+       y = "Jaccard index") +
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 0, vjust = 0.5))
+
+
+
+```
+
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

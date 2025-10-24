@@ -1,0 +1,26 @@
+{
+    "id": "8CBBA364",
+    "path": "/rtsess01/juno/home/lel2/luan/Epimutation_CpG/human/Script/Analysis/human_step1.R",
+    "project_path": "Script/Analysis/human_step1.R",
+    "type": "r_source",
+    "hash": "1748359825",
+    "contents": "",
+    "dirty": false,
+    "created": 1717452712050.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "9,0",
+        "scrollLine": "4"
+    },
+    "folds": "30|28|214|0|\n",
+    "lastKnownWriteTime": 1717452870,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1717452870044,
+    "read_only": false,
+    "read_only_alternatives": []
+}

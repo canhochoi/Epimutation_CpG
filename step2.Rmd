@@ -1,0 +1,47 @@
+---
+title: "Untitled"
+output: html_document
+date: '2024-05-13'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+#DoHeatmap(larry_dynamic)
+pdf("hm_dynamic.pdf")
+
+#pheatmap(larry_dynamic[["DNAm"]]@data, annotation_col =annotation_col)
+
+DoHeatmap(larry_dynamic, assay = "DNAm", features = rownames(larry_dynamic), group.by = "CellType")
+
+dev.off()
+```
+```{r}
+DoHeatmap(larry_static, assay = "DNAm", features = rownames(larry_static), group.by = "CellType")
+
+```
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+#DoHeatmap(larry_static, assay = "DNAm", features = rownames(larry_static), group.by = "LARRY")
+pheatmap(larry_static[["DNAm"]]@counts, 
+         annotation_col = annotation_static,
+         show_colnames = FALSE)
+
+pheatmap(larry_dynamic[["DNAm"]]@counts, 
+         annotation_col = annotation_dynamic,
+         show_colnames = FALSE)
+
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

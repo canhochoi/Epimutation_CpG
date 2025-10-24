@@ -1,0 +1,68 @@
+---
+title: "Untitled"
+output: html_document
+date: '2024-05-13'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r UMAP of all sites}
+DimPlot(larry, group.by = "CellType",reduction="umap") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = celltypeColors)
+
+DimPlot(larry, group.by = "LARRY",reduction="umap", order=cloneorder, split.by = "use") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = cloneColors.here)
+
+ggplot(to_plot, aes(x = AvgMeth, y = log10(ifelse(PVal<1e-21, 1e-21, PVal)), color = -log10(PValClone+1e-50)))+
+  geom_point(size=.5, stroke=.5)+
+  geom_hline(yintercept = log10(thr.protein.ass)) + geom_vline(xintercept = c(lower.thr.methrate,upper.thr.methrate)) +
+  plot_theme + xlab("Average methylation") + ylab(ifelse(is.null(thr.protein.ass), "p value cell state association", "Association with surface\nprotein [log10]")) +
+  scale_color_gradientn(colours = c("black","blue","red"), name = "-log10 p-val\nClone association")+
+  scale_y_continuous(breaks=c(0, -7.5, -15), limits = c(-22,5))
+
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r UMAP of dynamic sites only}
+DimPlot(larry_dynamic, group.by = "CellType",reduction="umap") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = celltypeColors)
+
+DimPlot(larry_dynamic, group.by = "LARRY",reduction="umap", order=cloneorder, split.by = "use") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = cloneColors.here)
+
+```
+```{r UMAP of static sites only}
+DimPlot(larry_static, group.by = "CellType",reduction="umap") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = celltypeColors)
+
+DimPlot(larry_static, group.by = "LARRY",reduction="umap", order=cloneorder, split.by = "use") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = cloneColors.here)
+
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r}
+plot(avg_meth_rate, var_meth_rate)
+ggplot(long_df, aes(x = clone_ID, y = avg_meth, fill = clone_ID)) +
+  #geom_violin(width=1.4) +
+  geom_boxplot(width=0.1, color="grey", alpha=1) +
+  #geom_boxplot(width=0.1, color="grey", alpha=0.2) +
+  theme(
+      legend.position="none",
+      plot.title = element_text(size=11)
+    ) +
+  labs(x = "Clone Name", y = "Value", title = "Violin Plot for Clones")
+
+```
+```{r }
+DimPlot(larry_static_test, group.by = "CellType",reduction="umap") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = celltypeColors)
+
+DimPlot(larry_static_test, group.by = "LARRY",reduction="umap", order=cloneorder, split.by = "use") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = cloneColors.here)
+
+```

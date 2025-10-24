@@ -1,0 +1,193 @@
+---
+title: "Untitled"
+output: html_document
+date: '2024-05-15'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+kNNplot <- kNNdistplot(data.frame(ratio), k = 5)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+pheatmap(correlation_static, main = "Static site correlation", show_rownames = FALSE,  # Show row names
+         show_colnames = FALSE)  # Show column names)
+
+pheatmap(correlation_dynamic, main = "Dynamic site correlation", show_rownames = FALSE,  # Show row names
+         show_colnames = FALSE)  # Show column names)
+
+pheatmap(correlation_all, main = "All site correlation", show_rownames = FALSE,  # Show row names
+         show_colnames = FALSE)  # Show column names)
+
+pheatmap(correlation_static_clone, main = "Static site of clone [1] correlation", show_rownames = FALSE,  # Show row names
+         show_colnames = FALSE)  # Show column names)
+
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+```{r}
+p <- ggplot(met_tab, aes_string(x = x_var, y = y_var)) +
+    geom_point() +
+    ggtitle(title) +
+    theme_minimal() 
+
+p <- p +  geom_abline(intercept = intercept, slope = slope)
+p
+```
+```{r}
+ggplot(met_tab, aes(x = meth, y = unmeth, color = cluster)) + 
+  geom_point() +
+  geom_abline(intercept = intercept, slope = slope)
+
+```
+
+```{r}
+p
+```
+
+```{r}
+ggplot(met_tab, aes(x = meth, y = unmeth, color = cluster)) + 
+  geom_point() +
+  geom_abline(intercept = intercept1, slope = slope1) + 
+  geom_abline(intercept = intercept2, slope = slope2)# Add regression line to the plot
+```
+
+```{r}
+ggplot(pcs, aes(x = PC1, y = PC2, color = cluster)) +
+  geom_point() +
+  labs(title = "Clustered Data Based on PCA",
+       x = "Principal Component 1", y = "Principal Component 2", color = "Cluster") +
+  theme_minimal()
+```
+
+
+```{r}
+ggplot(met_tab, aes(x = meth, y = unmeth)) + 
+  geom_point() + 
+  geom_abline(intercept = intercept1, slope = slope1) + 
+  geom_abline(intercept = intercept2, slope = slope2)# Add
+```
+```{r}
+ggplot(met_tab, aes(x = meth, y = unmeth)) + 
+  geom_point() + 
+  geom_abline(intercept = parameters(fit)[1,1]
+, slope = parameters(fit)[2,1]) +
+ geom_abline(intercept = parameters(fit)[1,2]
+, slope = parameters(fit)[2,2])
+```
+
+```{r}
+
+#dist_matrix <- dist(ratio)
+
+# Perform hierarchical clustering
+#hc <- hclust(dist_matrix, method = "complete")  # You can choose other methods like "single", "average", etc.
+
+#plot(hc)
+
+#res <- kmeans(met_tab[,1:2], centers = res$centers)
+#plot(rep(0, length(ratio)), ratio)
+#plot(met_tab$unmeth, met_tab$meth)
+#plot(segfit, add=TRUE)
+#plot(mod4, what = "density", data = ratio)
+#hist(ratio, 15)
+#plot(fitoj, what = "classification")
+
+ggplot(met_tab, aes(x = meth, y = unmeth)) + 
+  geom_point() + 
+  geom_abline(intercept = intercept, slope = slope)
+
+p
+```
+```{r}
+# ggplot(met_tab, aes(x = meth, y = unmeth)) + 
+#   geom_point() + 
+#   geom_abline(intercept = 0, slope = fit@components[["Comp.1"]][[1]]@parameters[["coef"]]) + 
+#   geom_abline(intercept = 0, slope = fit@components[["Comp.2"]][[1]]@parameters[["coef"]])# Add
+ggplot(met_tab, aes(x = meth, y = unmeth)) + 
+  geom_point() + 
+  geom_abline(intercept = 0, slope = single_model$coefficients)  
+
+
+ggplot(met_tab, aes(x = meth, y = unmeth)) + 
+  geom_point() + 
+  geom_abline(intercept = 0, slope = parameters[1,1]) + 
+  geom_abline(intercept = 0, slope = parameters[1,2])# Add
+
+```
+```{r}
+#id <- which(res_Tukey[["Clone"]][,4] < 0.05/120)
+#hist((res_Tukey[["Clone"]][id,4]))
+hist(as.numeric(clone_vals$Variance))
+
+ggplot(clone_vals, aes(x = Mean, y = Variance)) + 
+  geom_point() 
+
+ggplot(clone_vals, aes(x = Size, y = Variance)) + 
+  geom_point() 
+
+ggplot(clone_vals, aes(x = Clone, y = Mean)) + 
+  geom_point() + 
+  geom_errorbar(aes(ymin=Mean-Std, ymax=Mean+Std), width=.2, 
+                position=position_dodge(0.05)) 
+
+```
+```{r}
+hist(unlist(ANOVA_data_static$Fval),20)
+F_dy <- unlist(ANOVA_data_dynamic$Fval)
+median(unlist(ANOVA_data_static$Fval))
+median(F_dy)
+F_dy <- F_dy[F_dy <2000]
+hist(F_dy,20)
+
+ANOVA_data_static$Fval <- unlist(ANOVA_data_static$Fval)
+ggplot(ANOVA_data_static, aes(x = Fval)) + 
+  geom_histogram()
+```
+
+```{r}
+ANOVA_combined$group <- as.factor(ANOVA_combined$group)
+
+ggplot(ANOVA_combined, aes(x = Fval, fill = group)) +
+  geom_histogram() +
+  scale_fill_manual(values = c("static" = "blue", "dynamic" = "red")) +
+  labs(title = "Histograms of Two Data Frames",
+       x = "Value",
+       y = "Frequency") +
+  theme_minimal()
+
+plot(clone_vals$Mean, clone_vals$Variance)
+
+ggplot(tab_res, aes(x = CellType, y = Count)) + 
+    geom_bar(stat='identity') + 
+    ggtitle(title) 
+
+ggplot(ANOVA_data_all, aes(x = Clone, y = Celltype)) +
+  geom_point(aes(size = varpct_clone_celltype, color = meanmeth_interval)) + 
+  labs(title="CpG variance test",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Normalized Variance explained by Cell type only") +
+  scale_color_manual(values=c("blue","red","magenta","green"))
+
+ggplot(ANOVA_data_all, aes(x = Clone, y = Celltype)) +
+  geom_point(aes(size = Size, color = Color)) + 
+  labs(title="CpG variance test",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Normalized Variance explained by Cell type only") +
+  scale_color_manual(values=c("blue","red","magenta","green", "black", "gray"))
+
+```
+

@@ -1,0 +1,27 @@
+{
+    "id": "9DB88B36",
+    "path": "/rtsess01/compute/juno/soldatov/luan/Epimutation_CpG/human/Script/Analysis/patient1_meth_unmeth_scatter.R",
+    "project_path": null,
+    "type": "r_source",
+    "hash": "103437710",
+    "contents": "",
+    "dirty": false,
+    "created": 1717519389913.0,
+    "source_on_save": false,
+    "relative_order": 10,
+    "properties": {
+        "tempName": "Untitled3",
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "42,1",
+        "scrollLine": "28"
+    },
+    "folds": "3|9|24|2|\n",
+    "lastKnownWriteTime": 1717524676,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1717524676119,
+    "read_only": false,
+    "read_only_alternatives": []
+}

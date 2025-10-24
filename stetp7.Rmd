@@ -1,0 +1,165 @@
+---
+title: "Untitled"
+output: html_document
+date: '2024-05-23'
+---
+
+```{r setup, include=FALSE}
+
+```
+
+
+```{r}
+ggplot(ANOVA_data_all, aes(x = Clone, y = Celltype)) +
+  geom_point(aes(size = varpct_clone_celltype, shape = meanmeth_interval, color = Type)) + 
+  labs(title="CpG variance test",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Normalized Variance explained by Cell type only") +
+  scale_color_manual(values=c("gray","black"))
+
+
+
+ggplot(ANOVA_data_all, aes(x = Clone, y = Mean_meth)) +
+  geom_point(aes(size = varpct_clone_celltype, shape = meanmeth_interval, color = Type)) + 
+  labs(title="CpG variance test",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Mean methylated ratio") +
+  scale_color_manual(values=c("gray","black"))
+
+
+ggplot(ANOVA_data_all, aes(x = Clone, y = Celltype)) +
+  geom_point(aes(color = Type)) + 
+  labs(title="ANOVA of CpG sites",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Normalized Variance explained by Cell type only") +
+  scale_color_manual(values=c("gray","black"))
+
+
+
+ggplot(ANOVA_data_all, aes(x = Clone, y = Mean_meth)) +
+  geom_point(aes(color = Type)) + 
+  labs(title="ANOVA of CpG sites",
+       x = "Normalized Variance explained by Clone only", 
+       y = "Mean methylated ratio") +
+  scale_color_manual(values=c("gray","black"))
+
+```
+
+
+```{r}
+ggplot(pca_x, aes(PC1, PC2, color = larry_pick$LARRY)) + 
+  geom_point(alpha = 0.4, size = 3.5) + 
+  theme(legend.position="none") +
+  geom_point(col = clusterCut) + 
+  labs(title = "Selected sites")
+
+ggplot(pca_x_static, aes(PC1, PC2, color = larry_static$LARRY)) + 
+  geom_point(alpha = 0.4, size = 3.5) + 
+  theme(legend.position="none") +
+  geom_point(col = clusterCut_static) + 
+  labs(title = "All static sites")
+
+# + 
+#  scale_color_manual(values = c('black', 'red', 'green'))
+
+
+```
+
+```{r}
+plot(pca_x[,1], pca_x[,2])
+plot(larry_pick@reductions[["pca"]]@cell.embeddings[,1], larry_pick@reductions[["pca"]]@cell.embeddings[,2]
+)
+```
+```{r}
+
+ggplot(segment(data)) + 
+  geom_segment(aes(x = x, y = y, xend = xend, yend = yend)) + 
+  coord_flip() + 
+  scale_y_reverse(expand = c(0.2, 0)) + 
+  labs(title = "Selected sites")
+
+ ggplot(segment(data_static)) + 
+  geom_segment(aes(x = x, y = y, xend = xend, yend = yend)) + 
+  coord_flip() + 
+  scale_y_reverse(expand = c(0.2, 0)) + 
+  labs(title = "Static sites")
+
+  
+```
+
+
+```{r}
+
+ggplot(cls_res, aes(match_pct)) + 
+  geom_histogram(bins = 10) + 
+  xlim(0.2, 1) + 
+  ylim(0, 15) + 
+  labs(x = "Clone matching ratio", y = "Count", title = "Distribution of accurate matching percentage based on selected sites")
+
+
+ggplot(cls_res_static, aes(match_pct)) + 
+  geom_histogram(bins = 10) + 
+  xlim(0.2, 1) + 
+  ylim(0, 15) + 
+  labs(x = "Clone matching ratio", y = "Count", title = "Distribution of accurate matching percentage based on all static sites")
+
+```
+```{r}
+ggplot(umap_data, aes(x = UMAP1, y = UMAP2, color = Clone)) +
+  geom_point(size = 2) +
+  geom_text(aes(label = Cell), hjust = 0.5, vjust = -0.5) +
+  labs(title = "UMAP of PCA-transformed Data",
+       x = "UMAP1", 
+       y = "UMAP2") +
+  theme(legend.position="none")
+
+```
+
+
+
+
+
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+ggplot(ANOVA_data_celltype, aes(x = p_val, y = var_pct)) + 
+  geom_point(aes(size = mean_meth_binning, color = Type)) + 
+
+  scale_x_continuous(trans='log10') + 
+  labs(title=celltype,
+       x = "Boferroni-corrected p-values", 
+       y = "Normalized Variance explained by clones")
+
+ggplot(ANOVA_data_celltype, aes(x = mean_meth, y = var_pct)) + 
+  geom_point(aes(size = mean_meth_binning, color = Type)) + 
+
+  labs(title=celltype,
+       x = "mean meth across clones", 
+       y = "Normalized Variance explained by clones")
+
+
+ggplot(ANOVA_data_chosen, aes(x = Type, y = var_pct)) + 
+  geom_boxplot()
+
+ggplot(data_filter, aes(x = Type, y = mean_meth)) + 
+  geom_boxplot()
+
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+
+
+
+DimPlot(larry_pick_2, group.by = "LARRY") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = cloneColors.here)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

@@ -1,0 +1,26 @@
+{
+    "id": "D0C68A04",
+    "path": "/rtsess01/juno/home/lel2/luan/Epimutation_CpG/step3.R",
+    "project_path": null,
+    "type": "r_source",
+    "hash": "934748097",
+    "contents": "",
+    "dirty": false,
+    "created": 1717514104655.0,
+    "source_on_save": false,
+    "relative_order": 9,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "44,3",
+        "scrollLine": "39"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1716332634,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1716332634,
+    "read_only": false,
+    "read_only_alternatives": []
+}

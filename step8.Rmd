@@ -1,0 +1,266 @@
+---
+title: "step8"
+output: html_document
+date: '2024-05-30'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+```{r}
+
+ggplot(umap_data, aes(x = UMAP1, y = UMAP2, color = Clone)) +
+  geom_point(size = 2) +
+  labs(title = "UMAP from PCA of selected sites",
+       x = "UMAP1", 
+       y = "UMAP2") +
+  theme(legend.position="none")
+
+
+ggplot(umap_data_static, aes(x = UMAP1, y = UMAP2, color = Clone)) +
+  geom_point(size = 2) +
+  labs(title = "UMAP from PCA of static sites",
+       x = "UMAP1", 
+       y = "UMAP2") +
+  theme(legend.position="none")
+
+
+ggplot(umap.dist_data, aes(x = UMAP1, y = UMAP2, color = Clone)) +
+  geom_point(size = 2) +
+  labs(title = "UMAP from PCA dist of selected sites",
+       x = "UMAP1", 
+       y = "UMAP2") +
+  theme(legend.position="none")
+
+ggplot(umap.dist_data_static, aes(x = UMAP1, y = UMAP2, color = Clone)) +
+  geom_point(size = 2) +
+  labs(title = "UMAP from PCA dist of static sites",
+       x = "UMAP1", 
+       y = "UMAP2") +
+  theme(legend.position="none")
+
+```
+
+
+
+
+```{r}
+#data and data_static are pcs from PCA 
+pheatmap(data, annotation_col = clusterCut, clustering_distance_rows = "manhattan",  clustering_distance_cols = "manhattan", annotation_legend = F, show_colnames = F)
+
+pheatmap(data_static, annotation_col = clusterCut_static, clustering_distance_rows = "manhattan",  clustering_distance_cols = "manhattan", annotation_legend = F, show_colnames = F)
+
+pheatmap(data, annotation_col = clusterCut, clustering_distance_rows = "euclidean",  clustering_distance_cols = "euclidean", annotation_legend = F, show_colnames = F)
+
+pheatmap(data_static, annotation_col = clusterCut_static, clustering_distance_rows = "euclidean",  clustering_distance_cols = "euclidean", annotation_legend = F, show_colnames = F)
+
+
+```
+
+
+
+```{r cars}
+
+ggplot(df_counts_mann, aes(x = value, fill = group)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 10) +
+  scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "Counts-Manhattan",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+ggplot(df_pca_mann, aes(x = value, fill = group)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 10) +
+  scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "PCA-Manhattan",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+ggplot(df_scaled_mann, aes(x = value, fill = group)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 10) +
+  scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "Scaled-Manhattan",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+
+
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+
+
+ggplot(df_counts_mann, aes(x = group, y = value, fill = group)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_fill_manual(values = c("blue", "red")) +
+ labs(title = "Counts-Manhattan",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+ggplot(df_pca_mann, aes(x = group, y = value, fill = group)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_fill_manual(values = c("blue", "red")) +
+ labs(title = "PCA-Manhattan",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+ggplot(df_scaled_mann, aes(x = group, y = value, fill = group)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_fill_manual(values = c("blue", "red")) +
+ labs(title = "Scaled-Manhattan",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+
+```
+
+
+```{r}
+
+
+ggplot(df_counts_euc, aes(x = value, fill = group)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 10) +
+  scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "Counts-Euclidean",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+ggplot(df_pca_euc, aes(x = value, fill = group)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 10) +
+  scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "PCA-Euclidean",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+ggplot(df_scaled_euc, aes(x = value, fill = group)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 10) +
+  scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "Scaled-Euclidean",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+```
+
+
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+```{r}
+
+
+ggplot(df_counts_euc, aes(x = group, y = value, fill = group)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_fill_manual(values = c("blue", "red")) +
+ labs(title = "Counts-Euclidean",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+ggplot(df_pca_euc, aes(x = group, y = value, fill = group)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_fill_manual(values = c("blue", "red")) +
+ labs(title = "PCA-Euclidean",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+ggplot(df_scaled_euc, aes(x = group, y = value, fill = group)) +
+  geom_boxplot(alpha = 0.5) +
+  scale_fill_manual(values = c("blue", "red")) +
+ labs(title = "Scaled-Euclidean",
+       x = "Jaccard index",
+       y = "Count",
+       fill = "Approach") +
+  theme_minimal()
+
+
+
+```
+
+```{r}
+
+ggplot(df_compare, aes(x = pca, y = scaled)) +
+  geom_point() +
+ labs(title = "Jaccard index - Euclidean",
+       x = "pca",
+       y = "scaled") +
+  theme_minimal()
+
+ggplot(df_compare, aes(x = pca, y = counts)) +
+  geom_point() +
+ labs(title = "Jaccard index - Euclidean",
+       x = "pca",
+       y = "scaled") +
+  theme_minimal()
+
+ggplot(df_compare_pca, aes(x = manh, y = euc)) +
+  geom_point() +
+ labs(title = "PCA: Manhattan vs Euclidean",
+       x = "Manhattan",
+       y = "Euclidean") +
+  theme_minimal()
+
+hist(abs(df_compare_pca$manh - df_compare_pca$euc))
+
+
+ggplot(df_compare_pca_2, aes(x = group, y = value, fill = dist)) +
+    geom_boxplot(alpha = 0.5) +
+  scale_fill_manual(values = c("blue", "red")) +
+ labs(title = "PCA: Manhattan vs Euclidean",
+       x = "Method",
+       y = "Jaccard index") +
+  theme_minimal()
+
+ggplot(df_threshold, aes(x = n_sites, y = value, fill = threshold)) +
+    geom_boxplot(alpha = 0.5) +
+    #scale_fill_manual(values = c("blue", "red", "green", "gray", "magenta", "pink", )) +
+ labs(title = "Comparison of threshold - Manhattan",
+       x = "Number of CpG sites",
+       y = "Jaccard index") +
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 0, vjust = 0.5))
+
+ggplot(df_threshold_euc, aes(x = n_sites, y = value, fill = threshold)) +
+    geom_boxplot(alpha = 0.5) +
+ labs(title = "Comparison of threshold - Euclidean",
+       x = "Number of CpG sites",
+       y = "Jaccard index") +
+  theme_minimal() + 
+  theme(axis.text.x = element_text(angle = 0, vjust = 0.5))
+
+```
