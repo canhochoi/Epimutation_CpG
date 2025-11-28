@@ -18,6 +18,28 @@ CpG_dynamic <- CpGSelection[CpGSelection$Type == "Dynamic",]
 larry_dynamic <- for_prediction[rownames(for_prediction) %in% CpGSelection[CpGSelection$Type == "Dynamic","CpG"],]
 larry_dynamic <- ScaleData(larry_dynamic, assay = "DNAm", features = rownames(larry_dynamic), verbose = F)
 
+# this UMAP and plots are added on 2025/11/28
+# to plot UMAP 
+do_UMAP <- function(object){
+  
+  usecpg <- rownames(object)
+  object <- ScaleData(object, assay = "DNAm", features = usecpg, verbose = F)
+  object <- RunPCA(object, assay = "DNAm", features = usecpg, reduction.name = "pca", reduction.key = "PC_", npcs = 100, verbose = F)
+  object <- RunUMAP(object, reduction = "pca", dims = 1:50, verbose = F)
+  return (object)
+}
+
+larry_dynamic <- do_UMAP(larry_dynamic)
+
+larry_static <- do_UMAP(larry_static)
+
+DimPlot(larry_static, group.by = "CellType",reduction="umap") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = celltypeColors)
+
+DimPlot(larry_static, group.by = "LARRY",reduction="umap", order=cloneorder, split.by = "use") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = cloneColors.here)
+
+DimPlot(larry_dynamic, group.by = "CellType",reduction="umap") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = celltypeColors)
+
+DimPlot(larry_dynamic, group.by = "LARRY",reduction="umap", order=cloneorder, split.by = "use") + ggtitle("") + NoAxes() + NoLegend() + scale_color_manual(values = cloneColors.here)
 
 
 #obtain cluster using hierachical clustering 
@@ -140,8 +162,10 @@ hist(abs(df_compare_pca$manh - df_compare_pca$euc))
 
 df_compare_pca_2 <- data.frame(
   value = c(df_pca_mann$value, df_pca_euc$value),
-  group = factor(rep(c("Selected sites_Man", "All static sites_Man", "Selected sites_Euc", "All static sites_Euc"), each = 60)),
-  dist = factor(rep(c("Manhattan", "Euclidean"), each = 120))
+  # group = factor(rep(c("Selected sites_Man", "All static sites_Man", "Selected sites_Euc", "All static sites_Euc"), each = 60)),
+  # dist = factor(rep(c("Manhattan", "Euclidean"), each = 120)) 
+  group = factor(rep(c("Selected sites_Man", "All static sites_Man", "Selected sites_Euc", "All static sites_Euc"), each = table(df_pca_mann$group)[1])),
+  dist = factor(rep(c("Manhattan", "Euclidean"), each = length(df_pca_mann$value)))
 )
 
 t_test_result <- t.test(value ~ dist, data = df_compare_pca_2)
@@ -164,8 +188,8 @@ pca_result_static <- prcomp(t(larry_static@assays[["DNAm"]]@scale.data))
 pca_x_static <- pca_result_static[["x"]]
 
 umap_result_static <- umap(pca_x_static)
-# umap_data_static <- as.data.frame(umap_result_static$layout)
-umap_data_static <- as.data.frame(umap_result_static)
+umap_data_static <- as.data.frame(umap_result_static$layout)
+# umap_data_static <- as.data.frame(umap_result_static)
 
 colnames(umap_data_static) <- c("UMAP1", "UMAP2")
 umap_data_static$Clone <- larry_static$LARRY
