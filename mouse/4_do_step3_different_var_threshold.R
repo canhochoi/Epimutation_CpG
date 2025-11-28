@@ -48,11 +48,22 @@ df_threshold <- data.frame(
             #All static sites because following the static sites codes, but in fact they are dynamics
             df_pca_mann_dynamic$value[df_pca_mann_dynamic$group == "All static sites"]
   ),
-  threshold = factor(rep(c("0.01","0.1","0.2", "0.3", "0.4", "0.5", "0.6", "All static sites", "All dynamic sites"), each = 60)),          
-  n_sites = factor(rep(n_sites_list, each = 60))
+  # threshold = factor(rep(c("0.01","0.1","0.2", "0.3", "0.4", "0.5", "0.6", "All static sites", "All dynamic sites"), each = 60)),          
+  # n_sites = factor(rep(n_sites_list, each = 60))
+  # Modify on 2025/11/28
+  threshold = factor(rep(c("0.01","0.1","0.2", "0.3", "0.4", "0.5", "0.6", "All static sites", "All dynamic sites"), each = length(df_pca_mann_0p01$value[df_pca_mann_0p01$group == "Selected sites"]))),          
+  n_sites = factor(rep(n_sites_list, each = length(df_pca_mann_0p01$value[df_pca_mann_0p01$group == "Selected sites"])))
 )
 
-
+# added on 2025-11-28
+ggplot(df_threshold, aes(x = n_sites, y = value, fill = threshold)) + 
+  geom_boxplot(alpha = 0.5) +
+  # scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "Comparison of threshold-Manhattan",
+       x = "Number of CpG sites",
+       y = "Jaccard index",
+       fill = "Variance threshold") +
+  theme_minimal()
 
 #do Euclidean 
 
@@ -78,11 +89,22 @@ df_threshold_euc <- data.frame(
             #All static sites because following the static sites codes, but in fact they are dynamics
             df_pca_euc_dynamic$value[df_pca_euc_dynamic$group == "All static sites"]
   ),
-  threshold = factor(rep(c("0.01","0.1","0.2", "0.3", "0.4", "0.5", "0.6", "All static sites", "All dynamic sites"), each = 60)),          
-  n_sites = factor(rep(n_sites_list, each = 60))
-  
-)
+  # threshold = factor(rep(c("0.01","0.1","0.2", "0.3", "0.4", "0.5", "0.6", "All static sites", "All dynamic sites"), each = 60)),          
+  # n_sites = factor(rep(n_sites_list, each = 60),
+  # Modify on 2025/11/28
+  threshold = factor(rep(c("0.01","0.1","0.2", "0.3", "0.4", "0.5", "0.6", "All static sites", "All dynamic sites"), each = length(df_pca_euc_0p01$value[df_pca_euc_0p01$group == "Selected sites"]))),          
+  n_sites = factor(rep(n_sites_list, each = length(df_pca_euc_0p01$value[df_pca_euc_0p01$group == "Selected sites"])))
+  )
 
+# added on 2025-11-28
+ggplot(df_threshold_euc, aes(x = n_sites, y = value, fill = threshold)) + 
+  geom_boxplot(alpha = 0.5) +
+  # scale_fill_manual(values = c("blue", "red")) +
+  labs(title = "Comparison of threshold-Euclidean",
+       x = "Number of CpG sites",
+       y = "Jaccard index",
+       fill = "Variance threshold") +
+  theme_minimal()
 
 #get list of CpG and their percentage of variation 
 panel_info <- read.table(file = 'panel_info_dropout_pwm.tsv', sep = '\t', header = TRUE)
